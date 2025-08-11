@@ -23,6 +23,7 @@ public class Robot extends TimedRobot {
   Timer timer = new Timer();
   private RobotContainer m_robotContainer;
   private Command m_autonomousCommand;
+  private Command BracetaCommand;
 
     /**
      * This function is run when the robot is first started up and should be used for any
@@ -38,6 +39,7 @@ public class Robot extends TimedRobot {
   public void robotInit() {
     m_robotContainer = new RobotContainer();
      m_autonomousCommand = m_robotContainer.getAutonomousCommand();
+     BracetaCommand = m_robotContainer.getBracinCommand();
 }
   /**
    * 
@@ -50,6 +52,7 @@ public class Robot extends TimedRobot {
   @Override
   public void robotPeriodic() {
     CommandScheduler.getInstance().run(); 
+    BracetaCommand.schedule();
   }
 
   /** This function is called once each time the robot enters Disabled mode. */
@@ -62,11 +65,9 @@ public class Robot extends TimedRobot {
   /** This autonomous runs the autonomous command selected by your {@link RobotContainer} class. */
   @Override
   public void autonomousInit() {
-    m_autonomousCommand = m_robotContainer.getAutonomousCommand();
     if (m_autonomousCommand != null) {
       m_autonomousCommand.schedule();
     }
-    
   }
 
   /** This function is called periodically during autonomous. */

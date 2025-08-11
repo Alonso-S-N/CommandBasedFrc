@@ -5,51 +5,62 @@
 package frc.robot.command;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.SubSystem.PidController;
+import frc.robot.SubSystem.BracinSub;
 import frc.robot.Constants;
 import com.ctre.phoenix.motorcontrol.can.VictorSPX;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class PidCommand extends Command {
-  private final PidController braceta;
-  private final PIDController pid;
-  public final double angulin;
- 
-  public PidCommand(PidController braceta, PIDController pid, double angulin) {
-   this.braceta = braceta;
-   this.pid = pid;
-   this.angulin = angulin;
+  private final BracinSub braceta;
+  private final double ANgulinQnoisQuer = Constants.angulinMax;
+  private final double ANgulinQnoisQuer2 = Constants.angulinMin;
 
-   pid = new PIDController(0.1, 0.001, 0.01);
-   pid.setTolerance(1.0);
-    
+  private Joystick joyDeliciu = new Joystick(0);
+  
+    public PidCommand(BracinSub braceta, Joystick joyDeliciu) {
+     this.braceta = braceta;
+     this.joyDeliciu = joyDeliciu;
    addRequirements(braceta);
   }
 
 
   @Override
   public void initialize() {
-    pid.setSetpoint(angulin);
+  }
+
+  public void mexerBracinSlk(){
+  if (joyDeliciu.getRawButton(Constants.RB)){
+    braceta.MexePruLado();
+  } else if (joyDeliciu.getRawButton(Constants.LB)){
+    braceta.MexePruOutro();
+  } else {
+    braceta.StopBraceta();
+  }
+   //if (joyDeliciu.getRawButton(Constants.RB)){
+     // braceta.MexePru(ANgulinQnoisQuer);
+   // } else if (joyDeliciu.getRawButton(Constants.LB)){
+     // braceta.MexePru(ANgulinQnoisQuer2);
+    //}  
   }
   
   @Override
   public void execute() {
-    double agora = braceta.getAngle();
-    double output = pid.calculate(agora);
-    braceta.setMotor(output);
+    joyDeliciu.getRawButton(Constants.RB);
+    joyDeliciu.getRawButton(Constants.LB);
+   mexerBracinSlk();
   }
 
 
   @Override
   public void end(boolean interrupted) {
-    braceta.setMotor(0);
   }
 
 
   @Override
   public boolean isFinished() {
-    return pid.atSetpoint();
+    return false;
   }
 }

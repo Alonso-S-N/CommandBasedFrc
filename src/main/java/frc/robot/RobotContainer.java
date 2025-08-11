@@ -5,7 +5,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import frc.robot.SubSystem.Drive;
-import frc.robot.SubSystem.PidController;
+import frc.robot.SubSystem.BracinSub;
 import frc.robot.command.AutonomousCommand;
 import frc.robot.command.Loc;
 import frc.robot.command.PidCommand;
@@ -22,22 +22,17 @@ public class RobotContainer {
   private final Loc locCommand;
   
   private final AutonomousCommand auto;
-  
 
-  //private final PidCommand Pdiddy;
+
+  private final PidCommand Pdiddy;
   
-  //private final PidController baby = new PidController();
+  private final BracinSub baby = new BracinSub();
 
 
   public RobotContainer() {
 
-    //CommandScheduler.getInstance().registerSubsystem(baby);
+    Pdiddy = new PidCommand(baby,joyDeliciu);
 
-    //Pdiddy = new PidCommand(baby, null, 0);
-
-    //baby.setDefaultCommand(Pdiddy);
-    
-    // Register subsystem with CommandScheduler
     CommandScheduler.getInstance().registerSubsystem(driveSubsystem);
 
     // Initialize Loc command with drive subsystem and joystick
@@ -48,11 +43,17 @@ public class RobotContainer {
     // Set default command
     driveSubsystem.setDefaultCommand(locCommand);
 
+    baby.setDefaultCommand(Pdiddy);
+
   }
 
   public Command getAutonomousCommand(){
       return auto;
   
+  }
+
+  public Command getBracinCommand(){
+    return Pdiddy;
   }
 
 }

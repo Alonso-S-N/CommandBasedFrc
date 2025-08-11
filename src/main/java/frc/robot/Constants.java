@@ -15,9 +15,16 @@ public final class Constants {
   public static int joy = 0;
   public static double NegativeDeadZone = -0.04;
   public static int povDeadZone = -1;
-  public static int m_Bracin = 0;
+  public static int m_Bracin = 5;
   public static int sensorPos = 0;
   public static int Y2 = 5;
   public static int X1 = 4;
+  public static int RB = 6;
+  public static int LB = 5;
+  public static double angulinMax = 90.0;
+  public static double angulinMin = 0.0;
   public static double autonomousLoc = 0.25;
+  public static double autonomousTaxi = 2.0;
+  public static double autonomousTime = 15.0;
+  public static double autonomousLocNeg = -0.25;
 }
