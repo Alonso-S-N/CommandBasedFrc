@@ -5,6 +5,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import frc.robot.SubSystem.Drive;
+import frc.robot.SubSystem.InfraVermelho;
 import frc.robot.SubSystem.BracinSub;
 import frc.robot.command.AutonomousCommand;
 import frc.robot.command.Loc;
@@ -23,6 +24,8 @@ public class RobotContainer {
   
   private final AutonomousCommand auto;
 
+  private final InfraVermelho infra = new InfraVermelho();
+
 
   private final PidCommand Pdiddy;
   
@@ -38,7 +41,7 @@ public class RobotContainer {
     // Initialize Loc command with drive subsystem and joystick
     locCommand = new Loc(driveSubsystem,joyDeliciu);
 
-    auto = new AutonomousCommand(driveSubsystem);
+    auto = new AutonomousCommand(driveSubsystem,baby,infra);
 
     // Set default command
     driveSubsystem.setDefaultCommand(locCommand);

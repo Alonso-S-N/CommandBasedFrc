@@ -25,6 +25,7 @@ public final class Constants {
   public static double angulinMin = 0.0;
   public static double autonomousLoc = 0.25;
   public static double autonomousTaxi = 2.0;
+  public static int InfraDio = 0;
   public static double autonomousTime = 15.0;
   public static double autonomousLocNeg = -0.25;
 }
