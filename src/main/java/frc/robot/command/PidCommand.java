@@ -50,6 +50,7 @@ public class PidCommand extends Command {
   public void execute() {
     joyDeliciu.getRawButton(Constants.RB);
     joyDeliciu.getRawButton(Constants.LB);
+    
    mexerBracinSlk();
   }
 

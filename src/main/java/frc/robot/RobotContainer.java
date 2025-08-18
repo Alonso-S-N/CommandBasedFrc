@@ -41,6 +41,8 @@ public class RobotContainer {
     // Initialize Loc command with drive subsystem and joystick
     locCommand = new Loc(driveSubsystem,joyDeliciu);
 
+    CommandScheduler.getInstance().registerSubsystem(infra);
+
     auto = new AutonomousCommand(driveSubsystem,baby,infra);
 
     // Set default command

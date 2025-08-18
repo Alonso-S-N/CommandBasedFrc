@@ -42,12 +42,12 @@ public class BracinSub extends SubsystemBase {
   }
 
   public void MexePruLado() {
-    armMotor.set(0.20);
+    armMotor.set(0.10);
     //pidController.setReference(ANgulinQnoisQuer, ControlType.kPosition);
   }
 
   public void MexePruOutro(){
-    armMotor.set(-0.20);
+    armMotor.set(-0.10);
   }
 
   public void StopBraceta(){
